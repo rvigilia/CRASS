@@ -138,7 +138,7 @@ function historyMessages(raw) {
 const WATCH_SCHEMA = {
   type: 'object', additionalProperties: false, required: ['on_task', 'at_desk', 'seen', 'spoken'],
   properties: {
-    on_task: { type: 'boolean', description: 'false ONLY when the screen clearly shows something unrelated to studying or the goal (videos, social media, shopping, games, news, chats that are not about the work). Notes, Anki, question banks, lectures, PDFs, textbooks, this RLV app, a music player, a study timer, or anything you are unsure about: true.' },
+    on_task: { type: 'boolean', description: 'false ONLY when the screen clearly shows something unrelated to studying or the goal (videos, social media, shopping, games, news, chats that are not about the work). Notes, Anki, question banks, lectures, PDFs, textbooks, this RLV app (including its Work with Ash study room: a looping purple animation of a girl studying at a desk next to a timer and quest list; that animation is NOT an off-task video), a music player, a study timer, or anything you are unsure about: true.' },
     at_desk: { type: 'string', enum: ['yes', 'no', 'unclear'], description: 'From the webcam picture: is a person at the desk? "unclear" when there is no camera picture or it is too dark to tell.' },
     seen: str('A few words on what is on screen, e.g. "Anki, cardiology deck".'),
     spoken: str('Only when on_task is false or at_desk is "no": one warm, short line (max ~120 characters) that gently names what you see and invites him back, never scolding or guilt-tripping. Otherwise "".'),
