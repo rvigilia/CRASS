@@ -128,6 +128,7 @@ body.focus #ctl,body.focus #ctl2{display:contents}
         <button id="nudgeb" data-k="Shift+B">B later</button>
       </div>
       <div class="row" style="margin-top:8px">
+        <button id="rew" data-k="Backspace">Back up</button>
         <button id="back" data-k=",">Step back</button>
         <button id="fwd" data-k=".">Step forward</button>
         <button id="save" data-k="S">Save section</button>
@@ -195,6 +196,8 @@ const mir=()=>{const m=v.classList.toggle('mir');$('mir').setAttribute('aria-pre
 $('mir').onclick=mir;
 const step=d=>{v.pause();v.currentTime=Math.max(0,v.currentTime+d/30)};
 $('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
+// about 8% of the reel, 1.5 to 4 s: enough to re-see the last move; stays inside the loop
+$('rew').onclick=()=>{const d=Math.min(4,Math.max(1.5,v.duration*0.08)),lo=looping&&v.currentTime>=A?A:0;v.currentTime=Math.max(lo,v.currentTime-d)};
 $('froma').onclick=()=>{v.currentTime=A;v.play()};
 $('nudgea').onclick=()=>{A=Math.max(0,A-0.1);draw()};
 $('nudgeb').onclick=()=>{B=Math.min(v.duration,B+0.1);draw()};
