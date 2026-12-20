@@ -53,8 +53,20 @@ li button:first-child{flex:1;text-align:start}
 .x{min-width:44px;padding:0}
 .note{font-size:14px;color:var(--soft);margin:8px 0 0}
 .note a{color:inherit;font-weight:700}
-.keys{font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px}
-kbd{font:700 13px "Instrument Sans",sans-serif;border:1.5px solid var(--line);border-radius:6px;padding:0 6px}
+kbd{font:700 13px "Instrument Sans",sans-serif;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;margin-left:8px;white-space:nowrap;opacity:.85}
+h2 kbd{margin-left:6px}
+.fine input[type=range]{flex:1 1 160px;width:auto}
+body.focus header,body.focus .igsec,body.focus h2,body.focus #secs,body.focus .fine input{display:none}
+body.focus main{max-width:none;height:100vh;padding:10px;gap:10px;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+body.focus .stage{height:100%;width:auto;max-width:100%}
+body.focus .panel{width:100%;max-width:1000px;margin:auto;padding:10px 14px;gap:6px;box-shadow:0 0 0 3px #1d0a06}
+body.focus .panel button{min-height:32px;padding:0 10px;font-size:13px;border-radius:9px;border-width:1.5px}
+body.focus .panel .row{gap:5px;margin-top:5px!important}
+body.focus kbd{font-size:11px;margin-left:5px}
+body.focus .big{font-size:22px}
+body.focus .tl{height:30px}body.focus .h{width:26px;height:28px;margin:-14px 0 0 -13px;font-size:13px}
+body.focus .times{font-size:12px;margin-top:2px}
+body.focus #ctl,body.focus #ctl2{display:contents}
 .off{opacity:.45;pointer-events:none}
 @media(prefers-reduced-motion:reduce){video{transition:none}}
 </style>
@@ -74,11 +86,11 @@ kbd{font:700 13px "Instrument Sans",sans-serif;border:1.5px solid var(--line);bo
   </div>
 
   <section class="panel">
-    <div>
-      <h2>Instagram link</h2>
+    <div class="igsec">
+      <h2>Instagram link <kbd>I</kbd></h2>
       <form class="row" id="igf">
-        <input type="text" id="ig" placeholder="Paste a reel link" autocomplete="off">
-        <button class="primary" id="igb">Load</button>
+        <input type="text" id="ig" data-k="I" placeholder="Paste a reel link" autocomplete="off">
+        <button class="primary" id="igb">Load<kbd>Enter</kbd></button>
       </form>
       <p class="note" id="ignote">Paste a public reel link and press Load. If Instagram won't hand it over, save the reel and drop the file on the left. Only the dancer shows here: no likes, comments or captions.</p>
     </div>
@@ -87,7 +99,13 @@ kbd{font:700 13px "Instrument Sans",sans-serif;border:1.5px solid var(--line);bo
       <h2>Speed</h2>
       <div class="row" style="justify-content:space-between"><span class="big" id="sp">1x</span>
         <div class="row speeds" id="speeds"></div></div>
-      <input type="range" id="rate" min="0.1" max="1.5" step="0.05" value="1" aria-label="Playback speed">
+      <div class="row fine">
+        <button id="slower" data-k="-">Slower</button>
+        <button id="faster" data-k="+">Faster</button>
+        <input type="range" id="rate" min="0.1" max="1.5" step="0.05" value="1" aria-label="Playback speed">
+        <button id="fdown" data-k="[">Fine slower</button>
+        <button id="fup" data-k="]">Fine faster</button>
+      </div>
     </div>
 
     <div id="ctl2" class="off">
@@ -97,22 +115,26 @@ kbd{font:700 13px "Instrument Sans",sans-serif;border:1.5px solid var(--line);bo
         <div class="h" id="hb" tabindex="0" role="slider" aria-label="Loop end">B</div></div>
       <div class="times"><span id="ta">A 0:00.0</span><span id="tn">0:00.0</span><span id="tb">B 0:00.0</span></div>
       <div class="row" style="margin-top:12px">
-        <button id="play" class="primary">Play</button>
-        <button id="seta">Set A here</button>
-        <button id="setb">Set B here</button>
-        <button id="loopBtn" aria-pressed="true">Loop A to B</button>
-        <button id="mir" aria-pressed="false">Mirror</button>
+        <button id="play" class="primary" data-k="Space"><span>Play</span></button>
+        <button id="froma" class="primary" data-k="1">Play from A</button>
+        <button id="loopBtn" aria-pressed="true" data-k="L">Loop A to B</button>
+        <button id="mir" aria-pressed="false" data-k="M">Mirror</button>
+        <button id="focus" aria-pressed="false" data-k="F">Focus view</button>
       </div>
       <div class="row" style="margin-top:8px">
-        <button id="back">Step back</button>
-        <button id="fwd">Step forward</button>
-        <button id="save">Save section</button>
-        <button id="newv">New video</button>
+        <button id="seta" data-k="A">Set A here</button>
+        <button id="nudgea" data-k="Shift+A">A earlier</button>
+        <button id="setb" data-k="B">Set B here</button>
+        <button id="nudgeb" data-k="Shift+B">B later</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="back" data-k=",">Step back</button>
+        <button id="fwd" data-k=".">Step forward</button>
+        <button id="save" data-k="S">Save section</button>
+        <button id="newv" data-k="N">New video</button>
       </div>
       <ul id="secs" style="margin-top:12px"></ul>
     </div>
-
-    <div class="keys"><span><kbd>Space</kbd> play</span><span><kbd>A</kbd> <kbd>B</kbd> set loop</span><span><kbd>[</kbd> <kbd>]</kbd> speed</span><span><kbd>,</kbd> <kbd>.</kbd> step</span><span><kbd>M</kbd> mirror</span><span><kbd>L</kbd> loop on or off</span></div>
   </section>
 </main>
 
@@ -134,7 +156,7 @@ $('rate').oninput=e=>setRate(+e.target.value);
 function load(f){if(!f||!f.type.startsWith('video'))return;
   v.onerror=null;v.src=URL.createObjectURL(f);key='reel:'+f.name+':'+f.size;
   $('drop').hidden=true;$('badge').hidden=false;$('ctl').classList.remove('off');$('ctl2').classList.remove('off')}
-$("file").onchange=e=>load(e.target.files[0]);$("newv").onclick=()=>$("file").click();
+$("file").onchange=e=>load(e.target.files[0]);
 const d=$('stage');
 d.ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
 d.ondragleave=()=>$('drop').classList.remove('over');
@@ -162,7 +184,7 @@ function tick(){if(v.duration){const t=v.currentTime;
 requestAnimationFrame(tick);
 
 const toggle=()=>v.paused?v.play():v.pause();
-v.onplay=v.onpause=()=>$('play').textContent=v.paused?'Play':'Pause';
+v.onplay=v.onpause=()=>$('play').firstChild.textContent=v.paused?'Play':'Pause';
 v.onclick=toggle;
 $('play').onclick=toggle;
 const setA=()=>{A=Math.min(v.currentTime,B-0.2);draw()},setB=()=>{B=Math.max(v.currentTime,A+0.2);draw()};
@@ -173,8 +195,22 @@ const mir=()=>{const m=v.classList.toggle('mir');$('mir').setAttribute('aria-pre
 $('mir').onclick=mir;
 const step=d=>{v.pause();v.currentTime=Math.max(0,v.currentTime+d/30)};
 $('back').onclick=()=>step(-1);$('fwd').onclick=()=>step(1);
+$('froma').onclick=()=>{v.currentTime=A;v.play()};
+$('nudgea').onclick=()=>{A=Math.max(0,A-0.1);draw()};
+$('nudgeb').onclick=()=>{B=Math.min(v.duration,B+0.1);draw()};
+const rate=()=>+$('rate').value;
+$('faster').onclick=()=>setRate(SPEEDS.find(x=>x>rate()+0.001)??rate());
+$('slower').onclick=()=>setRate(SPEEDS.findLast(x=>x<rate()-0.001)??rate());
+$('fup').onclick=()=>setRate(rate()+0.05);$('fdown').onclick=()=>setRate(rate()-0.05);
+$('newv').onclick=()=>$('file').click();
+const setFocus=on=>{document.body.classList.toggle('focus',on);$('focus').setAttribute('aria-pressed',on);
+  if(on)document.documentElement.requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+$('focus').onclick=()=>setFocus(!document.body.classList.contains('focus'));
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)setFocus(false)};
+const addChips=root=>root.querySelectorAll('button[data-k]').forEach(b=>b.querySelector('kbd')||b.insertAdjacentHTML('beforeend','<kbd>'+esc(b.dataset.k)+'</kbd>'));
+addChips(document);
 
-function drawSecs(){$('secs').innerHTML=secs.map((s,i)=>`<li><button data-i="${i}">${esc(s.n)} · ${fmt(s.a)} to ${fmt(s.b)}</button><button class="x" data-del="${i}" aria-label="Delete section">✕</button></li>`).join('')}
+function drawSecs(){$('secs').innerHTML=secs.map((s,i)=>`<li><button data-i="${i}"${i<8?` data-k="${i+2}"`:''}>${esc(s.n)} · ${fmt(s.a)} to ${fmt(s.b)}</button><button class="x" data-del="${i}" aria-label="Delete section">✕</button></li>`).join('');addChips($('secs'))}
 $('save').onclick=()=>{secs.push({n:'Section '+(secs.length+1),a:A,b:B});store.set(key,secs);drawSecs()};
 $('secs').onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del){secs.splice(+b.dataset.del,1);store.set(key,secs);drawSecs();return}
@@ -194,10 +230,15 @@ $('igf').onsubmit=async e=>{e.preventDefault();const m=$('ig').value.match(/inst
   catch(err){n.innerHTML=esc(err.message)+' <a href="https://www.instagram.com/reel/'+esc(m[1])+'/" target="_blank" rel="noopener">Open it on Instagram</a>, save the video, then drop the file on the left.'}
   finally{$('igb').disabled=false}};
 
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type==='text'||!v.duration)return;
-  const k=e.key.toLowerCase(),r=+$('rate').value;
-  const act={' ':toggle,a:setA,b:setB,m:mir,l:loopT,'[':()=>setRate(r-0.05),']':()=>setRate(r+0.05),',':()=>step(-1),'.':()=>step(1)}[k];
-  if(act&&!(e.target.classList.contains('h')&&k.startsWith('arrow'))){if(e.target.tagName==='BUTTON'&&k===' ')return;e.preventDefault();act()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.target.type==='text'||e.ctrlKey||e.metaKey||e.altKey)return;
+  let k=e.key==' '?'Space':e.key=='='?'+':e.key=='_'?'-':e.key;
+  if(/^[a-z]$/i.test(k))k=(e.shiftKey?'Shift+':'')+k.toUpperCase();
+  if(e.target.classList.contains('h')&&k.startsWith('Arrow'))return;
+  if(k==='Escape'&&document.body.classList.contains('focus'))return setFocus(false);
+  const el=document.querySelector(`[data-k="${CSS.escape(k)}"]`);
+  if(!el||(!v.duration&&!['I','N'].includes(k)))return;
+  if(e.target.tagName==='BUTTON'&&k==='Space')return;
+  e.preventDefault();el.tagName==='INPUT'?el.focus():el.click()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ig').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
